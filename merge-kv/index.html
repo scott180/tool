@@ -184,6 +184,16 @@
             background: #fff5f5;
             border-color: #e99;
         }
+        .btn-sample {
+            background: #fff;
+            color: #334155;
+            border: 1px solid var(--line);
+            box-shadow: none;
+        }
+        .btn-sample:hover {
+            background: #f8fafc;
+            border-color: #cdd7e4;
+        }
         .output {
             min-height: 92px;
             border-left: 3px solid #c5d0de;
@@ -343,6 +353,7 @@
     <div class="btn-group">
         <button class="btn-process" id="btnMerge" type="button">合并</button>
         <button class="btn-copy" id="btnCopy" type="button">复制结果</button>
+        <button class="btn-sample" id="btnSample" type="button">填入示例</button>
         <button class="btn-clear" id="btnClear" type="button">清空</button>
     </div>
 
@@ -369,6 +380,15 @@
     'use strict';
 
     var PLACEHOLDER = '结果将显示在这里...';
+    var SAMPLE = [
+        'warehouse_id',
+        '7',
+        'warehouse_name',
+        '杭州仓',
+        'remark',
+        'supplier_name',
+        '上城供应发账单'
+    ].join('\n');
     var inputEl = document.getElementById('input');
     var outputEl = document.getElementById('output');
     var resultCountEl = document.getElementById('resultCount');
@@ -510,9 +530,16 @@
         setPlaceholder();
     }
 
+    function fillSample() {
+        inputEl.value = SAMPLE;
+        process();
+    }
+
     document.getElementById('btnMerge').addEventListener('click', process);
     document.getElementById('btnCopy').addEventListener('click', copyResult);
+    document.getElementById('btnSample').addEventListener('click', fillSample);
     document.getElementById('btnClear').addEventListener('click', clearAll);
+    fillSample();
 })();
 </script>
 
