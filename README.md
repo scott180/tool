@@ -4,8 +4,8 @@
 
 | [无为徐生]( https://github.com/scott180/MyNotes )     | [在线工具]( https://scott180.github.io/tool/ )    |
 | --------     | ----------- |
-| 合并转换     | [**合并KV工具**]( https://scott180.github.io/tool/merge-kv ) &ensp; [yaml解析]( https://scott180.github.io/tool/yaml-parse ) `|` [sql转驼峰字段]( https://scott180.github.io/tool/sql2javaFiled ) &ensp; [时间毫秒值转换]( https://scott180.github.io/tool/time-format ) `|` [Json格式化]( https://scott180.github.io/tool/json ) &ensp; [Json转Excel]( https://scott180.github.io/tool/Json2Excel ) &ensp; [**Json与Form转换**]( https://scott180.github.io/tool/jsonTOform )      |
-| 编码解码 | [编码与解码]( https://scott180.github.io/tool/encode-decode ) `|` [文字转二维码]( https://scott180.github.io/tool/words-QRcode ) &ensp; [二维码生成扫描识别]( https://scott180.github.io/tool/HtmlQRCode )   |
+| 合并转换     | [**合并KV工具**]( https://scott180.github.io/tool/merge-kv ) &ensp; [yaml解析]( https://scott180.github.io/tool/yaml-parse ) &ensp; [sql转驼峰字段]( https://scott180.github.io/tool/sql2javaFiled ) `|` [Json格式化]( https://scott180.github.io/tool/json ) &ensp; [Json转Excel]( https://scott180.github.io/tool/Json2Excel ) &ensp; [**Json与Form转换**]( https://scott180.github.io/tool/jsonTOform )      |
+| 编码解码 | [编码与解码]( https://scott180.github.io/tool/encode-decode ) &ensp; [时间毫秒值转换]( https://scott180.github.io/tool/time-format )  `|` [文字转二维码]( https://scott180.github.io/tool/words-QRcode ) &ensp; [二维码生成与识别]( https://scott180.github.io/tool/HtmlQRCode )   |
 | Markdown | [在线编辑editormd]( https://scott180.github.io/tool/markdown-editormd ) &ensp; [markthin]( https://scott180.github.io/tool/markdown-markthing ) `|` [微信公众号的编辑器mpeditor]( https://scott180.github.io/tool/markdown-mpeditor ) &ensp; [md2wx]( https://scott180.github.io/tool/md2wx/docs )  |
 
 ---
@@ -32,7 +32,7 @@ k线图：[黄金TD]( https://quote.cngold.org/gjs/jjs_hjtd.html ) &ensp; [伦�
 
 **社区论坛**
 
-游戏社区：[**米游社**]( https://bbs.mihoyo.com/ys/ ) &ensp; [taptap]( https://www.taptap.cn/top/download ) &ensp; [原神贴吧]( https://tieba.baidu.com/f?kw=%E5%8E%9F%E7%A5%9E ) &ensp; [nga论坛]( https://nga.178.com/thread.php?fid=650 ) &ensp; [椰羊cocogoat]( https://cocogoat.work/achievement )
+游戏社区：[**米游社**]( https://bbs.mihoyo.com/ys/ ) &ensp; [小黑盒]( https://xiaoheihe.cn/app/bbs/home ) &ensp; [taptap]( https://www.taptap.cn/top/download ) &ensp; [原神贴吧]( https://tieba.baidu.com/f?kw=%E5%8E%9F%E7%A5%9E ) &ensp; [nga论坛]( https://nga.178.com/thread.php?fid=650 ) &ensp; [椰羊cocogoat]( https://cocogoat.work/achievement )
 
 内容平台：[**知乎**]( https://www.zhihu.com/people/xu-xian-sheng-72-29 ) &ensp; [今日热榜]( https://tophub.today/c/news ) &ensp; [豆瓣电影]( https://movie.douban.com/ ) &ensp; [虎扑社区]( https://bbs.hupu.com/topic-daily ) &ensp; [虎嗅网]( https://www.huxiu.com/ ) &ensp; [小红书]( https://www.xiaohongshu.com/explore )
 
