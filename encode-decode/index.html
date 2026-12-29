@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>编码与解码</title>
+    <meta name="keywords" content="URL编码,URL解码,encodeURI,encodeURIComponent,Unicode编码,Unicode解码,escape,unescape,Base64转码,Base64编码,Base64解码,图片转Base64,Base64转图片">
+    <meta name="description" content="在线 URL 编码解码、Unicode 编码解码、Base64 编码解码与图片转 Base64 工具，支持 encodeURI、encodeURIComponent、%u 形式 Unicode、UTF-8 Base64 与图片 Base64 相互转换">
+    <link rel="shortcut icon" href="../index/favicon.ico">
+    <style>
+        :root {
+            --ink: #1b2430;
+            --muted: #6b7788;
+            --line: #e4eaf1;
+            --paper: #eef3f8;
+            --card: #ffffff;
+            --accent: #0c8599;
+            --accent-deep: #0b7285;
+            --accent-soft: rgba(12, 133, 153, 0.12);
+            --shadow: 0 18px 50px rgba(28, 48, 74, 0.1);
+            --radius: 14px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            min-height: 100%;
+        }
+
+        body {
+            margin: 0;
+            color: var(--ink);
+            font-family: "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background:
+                radial-gradient(820px 380px at 8% -8%, rgba(12, 133, 153, 0.18), transparent 62%),
+                radial-gradient(680px 320px at 100% 0%, rgba(112, 72, 232, 0.12), transparent 58%),
+                linear-gradient(180deg, #f7fafc 0%, var(--paper) 100%);
+            transition: background 0.2s ease;
+        }
+
+        body[data-mode="unicode"] {
+            background:
+                radial-gradient(820px 380px at 8% -8%, rgba(112, 72, 232, 0.16), transparent 62%),
+                radial-gradient(680px 320px at 100% 0%, rgba(59, 91, 219, 0.12), transparent 58%),
+                linear-gradient(180deg, #f7f8fc 0%, var(--paper) 100%);
+        }
+
+        body[data-mode="base64"] {
+            background:
+                radial-gradient(820px 380px at 8% -8%, rgba(217, 72, 15, 0.14), transparent 62%),
+                radial-gradient(680px 320px at 100% 0%, rgba(234, 179, 8, 0.10), transparent 58%),
+                linear-gradient(180deg, #fdfaf7 0%, var(--paper) 100%);
+        }
+
+        body[data-mode="image"] {
+            background:
+                radial-gradient(820px 380px at 8% -8%, rgba(59, 91, 219, 0.16), transparent 62%),
+                radial-gradient(680px 320px at 100% 0%, rgba(12, 184, 134, 0.10), transparent 58%),
+                linear-gradient(180deg, #f8faff 0%, var(--paper) 100%);
+        }
+
+        .page {
+            width: min(860px, calc(100% - 32px));
+            margin: 0 auto;
+            padding: 40px 0 64px;
+        }
+
+        .page-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 0 0 18px;
+            font-size: 26px;
+            line-height: 1.25;
+            letter-spacing: 0.3px;
+        }
+
+        .page-title::before {
+            content: "";
+            width: 5px;
+            height: 26px;
+            flex: none;
+            border-radius: 4px;
+            background: linear-gradient(160deg, #15aabf, var(--accent-deep));
+            transition: background 0.2s ease;
+        }
+
+        body[data-mode="unicode"] .page-title::before {
+            background: linear-gradient(160deg, #845ef7, #5f3dc4);
+        }
+
+        body[data-mode="base64"] .page-title::before {
+            background: linear-gradient(160deg, #f76707, #d9480f);
+        }
+
+        body[data-mode="image"] .page-title::before {
+            background: linear-gradient(160deg, #4c6ef5, #3b5bdb);
+        }
+
+        .header {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-width: 0;
+        }
+
+        .logo {
+            width: 48px;
+            height: 48px;
+            flex: none;
+            display: grid;
+            place-items: center;
+            border-radius: 14px;
+            color: #fff;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            background: linear-gradient(160deg, #15aabf, var(--accent-deep));
+            box-shadow: 0 10px 20px rgba(12, 133, 153, 0.28);
+            transition: background 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        body[data-mode="unicode"] .logo {
+            background: linear-gradient(160deg, #845ef7, #5f3dc4);
+            box-shadow: 0 10px 20px rgba(112, 72, 232, 0.28);
+        }
+
+        body[data-mode="base64"] .logo {
+            background: linear-gradient(160deg, #f76707, #d9480f);
+            box-shadow: 0 10px 20px rgba(217, 72, 15, 0.28);
+        }
+
+        body[data-mode="image"] .logo {
+            background: linear-gradient(160deg, #4c6ef5, #3b5bdb);
+            box-shadow: 0 10px 20px rgba(59, 91, 219, 0.28);
+        }
+
+        .brand h2 {
+            margin: 0 0 4px;
+            font-size: 19px;
+            font-weight: 650;
+            line-height: 1.3;
+            letter-spacing: 0.2px;
+        }
+
+        .brand p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .nav a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 13px;
+            padding: 7px 12px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            transition: color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .nav a:hover {
+            color: var(--accent-deep);
+            background: #fff;
+            box-shadow: 0 6px 16px rgba(28, 48, 74, 0.08);
+        }
+
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .tab {
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            background: rgba(255, 255, 255, 0.72);
+            color: var(--muted);
+            border-radius: 12px;
+            padding: 10px 18px;
+            font: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .tab:hover {
+            color: var(--ink);
+            background: #fff;
+        }
+
+        .tab[aria-selected="true"] {
+            color: #fff;
+            background: linear-gradient(160deg, #15aabf, var(--accent-deep));
+            border-color: transparent;
+            box-shadow: 0 8px 20px rgba(12, 133, 153, 0.24);
+        }
+
+        .tab[data-target="panel-unicode"][aria-selected="true"] {
+            background: linear-gradient(160deg, #845ef7, #5f3dc4);
+            box-shadow: 0 8px 20px rgba(112, 72, 232, 0.24);
+        }
+
+        .tab[data-target="panel-base64"][aria-selected="true"] {
+            background: linear-gradient(160deg, #f76707, #d9480f);
+            box-shadow: 0 8px 20px rgba(217, 72, 15, 0.24);
+        }
+
+        .tab[data-target="panel-image"][aria-selected="true"] {
+            background: linear-gradient(160deg, #4c6ef5, #3b5bdb);
+            box-shadow: 0 8px 20px rgba(59, 91, 219, 0.24);
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            padding: 24px;
+        }
+
+        .panel[hidden] {
+            display: none !important;
+        }
+
+        .panel[data-theme="url"] {
+            --accent: #0c8599;
+            --accent-deep: #0b7285;
+            --accent-soft: rgba(12, 133, 153, 0.12);
+            --focus-border: #99d5df;
+            --note-bg: #f7fafc;
+        }
+
+        .panel[data-theme="unicode"] {
+            --accent: #7048e8;
+            --accent-deep: #5f3dc4;
+            --accent-soft: rgba(112, 72, 232, 0.12);
+            --focus-border: #d0bfff;
+            --note-bg: #f8f7fc;
+        }
+
+        .panel[data-theme="base64"] {
+            --accent: #d9480f;
+            --accent-deep: #c2410c;
+            --accent-soft: rgba(217, 72, 15, 0.12);
+            --focus-border: #ffc9a3;
+            --note-bg: #fffaf6;
+        }
+
+        .panel[data-theme="image"] {
+            --accent: #3b5bdb;
+            --accent-deep: #364fc7;
+            --accent-soft: rgba(59, 91, 219, 0.12);
+            --focus-border: #bac8ff;
+            --note-bg: #f7f9ff;
+        }
+
+        .field {
+            display: block;
+            margin-bottom: 16px;
+        }
+
+        .field-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+            font-size: 13px;
+            font-weight: 650;
+            color: #334155;
+        }
+
+        .tag {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--accent-deep);
+            background: var(--accent-soft);
+            border-radius: 999px;
+            padding: 2px 8px;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 132px;
+            resize: vertical;
+            padding: 12px 14px;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            background: #fbfcfe;
+            color: var(--ink);
+            font: inherit;
+            font-size: 14px;
+            line-height: 1.65;
+            outline: none;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+        }
+
+        textarea:focus {
+            border-color: var(--focus-border);
+            background: #fff;
+            box-shadow: 0 0 0 4px var(--accent-soft);
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+            margin: 2px 0 18px;
+        }
+
+        .btn {
+            border: 1px solid var(--line);
+            background: #fff;
+            color: var(--ink);
+            border-radius: 12px;
+            padding: 10px 16px;
+            font: inherit;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+        }
+
+        .btn:hover {
+            border-color: #c5d0e0;
+            background: #f8fafc;
+        }
+
+        .btn:active {
+            transform: translateY(1px);
+        }
+
+        .btn.primary {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #fff;
+        }
+
+        .btn.primary:hover {
+            background: var(--accent-deep);
+            border-color: var(--accent-deep);
+        }
+
+        .btn.ghost {
+            color: var(--muted);
+        }
+
+        .status {
+            margin-left: auto;
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .status.error {
+            color: #c92a2a;
+        }
+
+        .note {
+            margin-top: 6px;
+            padding: 14px 16px 4px;
+            border-radius: 14px;
+            background: var(--note-bg);
+            border: 1px solid var(--line);
+        }
+
+        .note ul {
+            margin: 0;
+            padding: 0 0 0 18px;
+        }
+
+        .note li {
+            margin-bottom: 10px;
+            color: #475569;
+            font-size: 13px;
+            line-height: 1.75;
+        }
+
+        .note strong {
+            color: var(--ink);
+            font-weight: 650;
+        }
+
+        .image-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 16px;
+        }
+
+        .image-box {
+            padding: 16px;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            background: var(--note-bg);
+        }
+
+        .image-box .field {
+            margin-bottom: 12px;
+        }
+
+        .image-box textarea {
+            min-height: 110px;
+            font-size: 13px;
+        }
+
+        .dropzone {
+            border: 1.5px dashed #cbd5e1;
+            border-radius: 12px;
+            background: #fff;
+            padding: 20px 14px;
+            text-align: center;
+            cursor: pointer;
+            transition: border-color 0.15s ease, background 0.15s ease;
+        }
+
+        .dropzone:hover,
+        .dropzone.dragover {
+            border-color: var(--accent);
+            background: var(--accent-soft);
+        }
+
+        .dropzone-icon {
+            font-size: 24px;
+            line-height: 1;
+            margin-bottom: 6px;
+            color: var(--accent-deep);
+        }
+
+        .dropzone p {
+            margin: 0 0 4px;
+            font-size: 13px;
+            color: var(--ink);
+        }
+
+        .dropzone small {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin: 10px 0 12px;
+            font-size: 12px;
+            color: var(--muted);
+            cursor: pointer;
+        }
+
+        .image-box .actions {
+            margin: 2px 0 0;
+        }
+
+        .image-box .status {
+            margin-left: 0;
+        }
+
+        .preview {
+            margin-top: 12px;
+            padding: 10px;
+            border-radius: 12px;
+            background: #fff;
+            border: 1px solid var(--line);
+        }
+
+        .preview img {
+            display: block;
+            max-width: 100%;
+            max-height: 220px;
+            margin: 0 auto;
+            border-radius: 8px;
+        }
+
+        .preview-foot {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .preview-foot .btn {
+            padding: 6px 12px;
+            font-size: 12px;
+            text-decoration: none;
+        }
+
+        @media (max-width: 720px) {
+            .page {
+                width: min(100% - 24px, 860px);
+                padding-top: 24px;
+            }
+
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .page-title {
+                font-size: 22px;
+            }
+
+            .brand h2 {
+                font-size: 17px;
+            }
+
+            .card {
+                padding: 18px;
+            }
+
+            .status {
+                margin-left: 0;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body data-mode="url">
+    <div class="page">
+        <h1 class="page-title">编码与解码</h1>
+        <header class="header">
+            <div class="brand">
+                <div class="logo" id="logo" aria-hidden="true">URL</div>
+                <div>
+                    <h2 id="header-title">URL 编码 / 解码</h2>
+                    <p id="header-desc">对照转换 encodeURI 与 encodeURIComponent</p>
+                </div>
+            </div>
+            <nav class="nav">
+                <a href="../index.html">工具导航</a>
+                <a href="https://scott180.github.io/tool" target="_blank" rel="noopener">工具网站</a>
+            </nav>
+        </header>
+
+        <div class="tabs" role="tablist" aria-label="编码类型">
+            <button class="tab" type="button" role="tab" id="tab-url" data-target="panel-url" aria-selected="true" aria-controls="panel-url">URL 编码 / 解码</button>
+            <button class="tab" type="button" role="tab" id="tab-unicode" data-target="panel-unicode" aria-selected="false" aria-controls="panel-unicode">Unicode 编码 / 解码</button>
+            <button class="tab" type="button" role="tab" id="tab-base64" data-target="panel-base64" aria-selected="false" aria-controls="panel-base64">Base64 编码 / 解码</button>
+            <button class="tab" type="button" role="tab" id="tab-image" data-target="panel-image" aria-selected="false" aria-controls="panel-image">图片转Base64</button>
+        </div>
+
+        <main class="card">
+            <section class="panel" id="panel-url" data-theme="url" role="tabpanel" aria-labelledby="tab-url">
+                <label class="field">
+                    <span class="field-label">原文 <span class="tag">URI</span></span>
+                    <textarea id="area_url" rows="6">https://scott180.github.io/vuepress-blog/练习/无为徐生.html</textarea>
+                </label>
+                <div class="actions">
+                    <button class="btn primary" type="button" id="url-encode-btn">编码 ↓</button>
+                    <button class="btn" type="button" id="url-decode-btn">解码 ↑</button>
+                    <button class="btn ghost" type="button" id="url-cleanup-btn">清空</button>
+                    <span class="status" id="url-status" role="status" aria-live="polite" hidden></span>
+                </div>
+                <label class="field">
+                    <span class="field-label">结果 <span class="tag">encodeURI</span></span>
+                    <textarea id="area_encoded" rows="6">https://scott180.github.io/vuepress-blog/%E7%BB%83%E4%B9%A0/%E6%97%A0%E4%B8%BA%E5%BE%90%E7%94%9F.html</textarea>
+                </label>
+                <label class="field">
+                    <span class="field-label">结果 <span class="tag">encodeURIComponent</span></span>
+                    <textarea id="area_encoded_component" rows="6"></textarea>
+                </label>
+                <aside class="note">
+                    <ul>
+                        <li>encodeURI() 是 Javascript 中用来对 URL 编码的函数。它着眼于对整个 URL 进行编码，因此除了常见的符号以外，对其他一些在网址中有特殊含义的符号<strong> "; / ? : @ &amp; = + $ , #" </strong>，也不进行编码。编码后，它输出符号的 utf-8 形式，并且在每个字节前加上 %。
+                        </li>
+                        <li>encodeURIComponent() 与 encodeURI() 的区别是，它用于对 URL 的组成部分进行个别编码，而不用于对整个 URL 进行编码。因此<strong> "; / ? : @ &amp; = + $ , #" </strong>，这些在 encodeURI() 中不被编码的符号，在 encodeURIComponent() 中统统会被编码。至于具体的编码方法，两者是一样。
+                        </li>
+                    </ul>
+                </aside>
+            </section>
+
+            <section class="panel" id="panel-unicode" data-theme="unicode" role="tabpanel" aria-labelledby="tab-unicode" hidden>
+                <label class="field">
+                    <span class="field-label">原文 <span class="tag">UTF-8</span></span>
+                    <textarea id="area_unicode" rows="6">Unicode（统一码、万国码、单一码）是计算机科学领域里的一项业界标准</textarea>
+                </label>
+                <div class="actions">
+                    <button class="btn primary" type="button" id="unicode-encode-btn">编码 ↓</button>
+                    <button class="btn" type="button" id="unicode-decode-btn">解码 ↑</button>
+                    <button class="btn ghost" type="button" id="unicode-cleanup-btn">清空</button>
+                    <span class="status" id="unicode-status" role="status" aria-live="polite" hidden></span>
+                </div>
+                <label class="field">
+                    <span class="field-label">结果 <span class="tag">Unicode</span></span>
+                    <textarea id="area_utf8" rows="6">Unicode%uFF08%u7EDF%u4E00%u7801%u3001%u4E07%u56FD%u7801%u3001%u5355%u4E00%u7801%uFF09%u662F%u8BA1%u7B97%u673A%u79D1%u5B66%u9886%u57DF%u91CC%u7684%u4E00%u9879%u4E1A%u754C%u6807%u51C6</textarea>
+                </label>
+                <aside class="note">
+                    <ul>
+                        <li>Unicode（统一码、万国码、单一码）是计算机科学领域里的一项业界标准，包括字符集、编码方案等。Unicode 是为了解决传统的字符编码方案的局限而产生的，它为每种语言中的每个字符设定了统一并且唯一的二进制编码，以满足跨语言、跨平台进行文本转换、处理的要求。
+                        </li>
+                        <li>UTF-8 是一种变长的编码方法，字符长度从 1 个字节到 4 个字节不等。越是常用的字符，字节越短，最前面的 128 个字符，只使用 1 个字节表示，与 ASCII 码完全相同。
+                        </li>
+                        <li>再次强调一下，UTF-8 与 Unicode 的关系是：UTF-8 是 Unicode 的实现方式之一。
+                        </li>
+                    </ul>
+                </aside>
+            </section>
+
+            <section class="panel" id="panel-base64" data-theme="base64" role="tabpanel" aria-labelledby="tab-base64" hidden>
+                <label class="field">
+                    <span class="field-label">原文 <span class="tag">UTF-8</span></span>
+                    <textarea id="area_base64_text" rows="6">Base64 是一种基于 64 个可打印字符来表示二进制数据的编码方式</textarea>
+                </label>
+                <div class="actions">
+                    <button class="btn primary" type="button" id="base64-encode-btn">编码 ↓</button>
+                    <button class="btn" type="button" id="base64-decode-btn">解码 ↑</button>
+                    <button class="btn ghost" type="button" id="base64-cleanup-btn">清空</button>
+                    <span class="status" id="base64-status" role="status" aria-live="polite" hidden></span>
+                </div>
+                <label class="field">
+                    <span class="field-label">结果 <span class="tag">Base64</span></span>
+                    <textarea id="area_base64" rows="6">QmFzZTY0IOaYr+S4gOenjeWfuuS6jiA2NCDkuKrlj6/miZPljbDlrZfnrKbmnaXooajnpLrkuozov5vliLbmlbDmja7nmoTnvJbnoIHmlrnlvI8=</textarea>
+                </label>
+                <aside class="note">
+                    <ul>
+                        <li>Base64 是一种基于 64 个可打印字符（A-Z、a-z、0-9、+、/）表示二进制数据的编码方式，每 3 个字节转为 4 个字符，不足时用 <strong>=</strong> 补齐；它只是编码，不是加密。
+                        </li>
+                        <li>浏览器的 <strong>btoa()</strong> 只接受单字节字符，因此本工具先按 UTF-8 转成字节序列再编码；解码时先经 <strong>atob()</strong> 还原字节，再按 UTF-8 解码，可正确处理中文等字符。
+                        </li>
+                        <li>解码时会自动忽略 Base64 中的空白与换行，便于粘贴带换行的长文本；格式非法或不是有效 UTF-8 时会给出错误提示。
+                        </li>
+                    </ul>
+                </aside>
+            </section>
+
+            <section class="panel" id="panel-image" data-theme="image" role="tabpanel" aria-labelledby="tab-image" hidden>
+                <div class="image-grid">
+                    <div class="image-box">
+                        <span class="field-label">图片转Base64</span>
+                        <div class="dropzone" id="img-dropzone" tabindex="0" role="button" aria-label="选择或拖入图片">
+                            <input type="file" id="img-file" accept="image/*" hidden>
+                            <div class="dropzone-icon" aria-hidden="true">
+                                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                            </div>
+                            <p>点击选择图片，或拖拽图片到此处</p>
+                            <small id="img-file-info">支持 PNG / JPG / GIF / WebP / SVG 等</small>
+                        </div>
+                        <label class="option">
+                            <input type="checkbox" id="img-raw-only"> 仅输出 Base64（不含 data URL 前缀）
+                        </label>
+                        <label class="field">
+                            <span class="field-label">Base64 结果 <span class="tag">Data URL</span></span>
+                            <textarea id="img-base64-out" rows="5" readonly placeholder="选择图片后自动生成..."></textarea>
+                        </label>
+                        <div class="actions">
+                            <button class="btn" type="button" id="img-copy-btn">复制结果</button>
+                            <button class="btn ghost" type="button" id="img-out-clear-btn">清空</button>
+                            <span class="status" id="img-out-status" role="status" aria-live="polite" hidden></span>
+                        </div>
+                    </div>
+					<br>
+					<br>
+                    <div class="image-box">
+                        <span class="field-label"></span>
+                        <label class="field">
+                            <span class="field-label">Base64转图片 <span class="tag">Data URL / 纯 Base64</span></span>
+                            <textarea id="img-base64-in" rows="5" placeholder="粘贴 data:image/...;base64,... 或纯 Base64 字符串"></textarea>
+                        </label>
+                        <div class="actions">
+                            <button class="btn primary" type="button" id="img-render-btn">生成图片</button>
+                            <button class="btn ghost" type="button" id="img-in-clear-btn">清空</button>
+                            <span class="status" id="img-in-status" role="status" aria-live="polite" hidden></span>
+                        </div>
+                        <div class="preview" id="img-preview-box" hidden>
+                            <img id="img-preview" alt="Base64 还原的图片">
+                            <div class="preview-foot">
+                                <span id="img-preview-info"></span>
+                                <a class="btn" id="img-download" download="image">下载图片</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+<script>
+    (function () {
+        const byId = (id) => document.getElementById(id);
+
+        // ---- 标签切换 ----
+        const tabs = Array.from(document.querySelectorAll('.tab'));
+        const tabMeta = {
+            'panel-url': {
+                mode: 'url',
+                logo: 'URL',
+                title: 'URL 编码 / 解码',
+                desc: '对照转换 encodeURI 与 encodeURIComponent'
+            },
+            'panel-unicode': {
+                mode: 'unicode',
+                logo: 'Uni',
+                title: 'Unicode 编码 / 解码',
+                desc: '在 UTF-8 文本与 %u 形式的 Unicode 之间转换'
+            },
+            'panel-base64': {
+                mode: 'base64',
+                logo: 'B64',
+                title: 'Base64 编码 / 解码',
+                desc: '在 UTF-8 文本与 Base64 字符串之间转换'
+            },
+            'panel-image': {
+                mode: 'image',
+                logo: 'IMG',
+                title: '图片转Base64',
+                desc: '在图片与 Base64 字符串之间转换'
+            }
+        };
+
+        function switchTab(targetId) {
+            const meta = tabMeta[targetId];
+            if (!meta) return;
+            tabs.forEach((tab) => {
+                tab.setAttribute('aria-selected', String(tab.dataset.target === targetId));
+            });
+            Object.keys(tabMeta).forEach((id) => {
+                byId(id).hidden = id !== targetId;
+            });
+            document.body.dataset.mode = meta.mode;
+            byId('logo').textContent = meta.logo;
+            byId('header-title').textContent = meta.title;
+            byId('header-desc').textContent = meta.desc;
+        }
+
+        tabs.forEach((tab, index) => {
+            tab.addEventListener('click', () => switchTab(tab.dataset.target));
+            tab.addEventListener('keydown', (event) => {
+                if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+                event.preventDefault();
+                const next = tabs[(index + (event.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+                next.focus();
+                switchTab(next.dataset.target);
+            });
+        });
+
+        function setStatus(el, message, isError) {
+            el.textContent = message || '';
+            el.classList.toggle('error', Boolean(isError));
+            el.hidden = !message;
+        }
+
+        // ---- URL 编码 / 解码 ----
+        const area_url = byId('area_url');
+        const area_encoded = byId('area_encoded');
+        const area_encoded_component = byId('area_encoded_component');
+        const urlStatus = byId('url-status');
+
+        function urlEncode() {
+            try {
+                area_encoded.value = encodeURI(area_url.value);
+                area_encoded_component.value = encodeURIComponent(area_url.value);
+                setStatus(urlStatus, '', false);
+            } catch (error) {
+                setStatus(urlStatus, '编码失败：' + error.message, true);
+            }
+        }
+
+        function urlDecode() {
+            try {
+                if (area_encoded.value) {
+                    area_url.value = decodeURI(area_encoded.value);
+                } else if (area_encoded_component.value) {
+                    area_url.value = decodeURIComponent(area_encoded_component.value);
+                } else {
+                    setStatus(urlStatus, '请先在结果框中粘贴需要解码的内容', false);
+                    return;
+                }
+                setStatus(urlStatus, '', false);
+            } catch (error) {
+                setStatus(urlStatus, '解码失败：URI 格式不正确或包含非法字符', true);
+            }
+        }
+
+        function urlCleanup() {
+            area_url.value = '';
+            area_encoded.value = '';
+            area_encoded_component.value = '';
+            setStatus(urlStatus, '', false);
+        }
+
+        byId('url-encode-btn').addEventListener('click', urlEncode);
+        byId('url-decode-btn').addEventListener('click', urlDecode);
+        byId('url-cleanup-btn').addEventListener('click', urlCleanup);
+        area_url.addEventListener('paste', () => setTimeout(urlEncode, 1));
+        area_encoded.addEventListener('paste', () => setTimeout(urlDecode, 1));
+        area_encoded_component.addEventListener('paste', () => setTimeout(urlDecode, 1));
+
+        // ---- Unicode 编码 / 解码 ----
+        const area_unicode = byId('area_unicode');
+        const area_utf8 = byId('area_utf8');
+        const unicodeStatus = byId('unicode-status');
+
+        function unicodeEncode() {
+            try {
+                area_utf8.value = escape(area_unicode.value);
+                setStatus(unicodeStatus, '', false);
+            } catch (error) {
+                setStatus(unicodeStatus, '编码失败：' + error.message, true);
+            }
+        }
+
+        function unicodeDecode() {
+            try {
+                if (!area_utf8.value) {
+                    setStatus(unicodeStatus, '请先在结果框中粘贴需要解码的内容', false);
+                    return;
+                }
+                const value1 = area_utf8.value.replace(/\\u/g, '%u');
+                area_unicode.value = unescape(value1);
+                setStatus(unicodeStatus, '', false);
+            } catch (error) {
+                setStatus(unicodeStatus, '解码失败：' + error.message, true);
+            }
+        }
+
+        function unicodeCleanup() {
+            area_unicode.value = '';
+            area_utf8.value = '';
+            setStatus(unicodeStatus, '', false);
+        }
+
+        byId('unicode-encode-btn').addEventListener('click', unicodeEncode);
+        byId('unicode-decode-btn').addEventListener('click', unicodeDecode);
+        byId('unicode-cleanup-btn').addEventListener('click', unicodeCleanup);
+        area_unicode.addEventListener('paste', () => setTimeout(unicodeEncode, 1));
+        area_utf8.addEventListener('paste', () => setTimeout(unicodeDecode, 1));
+
+        // ---- Base64 编码 / 解码 ----
+        const area_base64_text = byId('area_base64_text');
+        const area_base64 = byId('area_base64');
+        const base64Status = byId('base64-status');
+
+        function base64Encode() {
+            try {
+                area_base64.value = btoa(unescape(encodeURIComponent(area_base64_text.value)));
+                setStatus(base64Status, '', false);
+            } catch (error) {
+                setStatus(base64Status, '编码失败：' + error.message, true);
+            }
+        }
+
+        function base64Decode() {
+            try {
+                if (!area_base64.value) {
+                    setStatus(base64Status, '请先在结果框中粘贴需要解码的内容', false);
+                    return;
+                }
+                const cleaned = area_base64.value.replace(/\s+/g, '');
+                area_base64_text.value = decodeURIComponent(escape(atob(cleaned)));
+                setStatus(base64Status, '', false);
+            } catch (error) {
+                setStatus(base64Status, '解码失败：Base64 格式不正确或不是有效的 UTF-8 文本', true);
+            }
+        }
+
+        function base64Cleanup() {
+            area_base64_text.value = '';
+            area_base64.value = '';
+            setStatus(base64Status, '', false);
+        }
+
+        byId('base64-encode-btn').addEventListener('click', base64Encode);
+        byId('base64-decode-btn').addEventListener('click', base64Decode);
+        byId('base64-cleanup-btn').addEventListener('click', base64Cleanup);
+        area_base64_text.addEventListener('paste', () => setTimeout(base64Encode, 1));
+        area_base64.addEventListener('paste', () => setTimeout(base64Decode, 1));
+
+        // ---- 图片转Base64 ----
+        const imgDropzone = byId('img-dropzone');
+        const imgFile = byId('img-file');
+        const imgFileInfo = byId('img-file-info');
+        const imgRawOnly = byId('img-raw-only');
+        const imgBase64Out = byId('img-base64-out');
+        const imgOutStatus = byId('img-out-status');
+        const imgBase64In = byId('img-base64-in');
+        const imgInStatus = byId('img-in-status');
+        const imgPreviewBox = byId('img-preview-box');
+        const imgPreview = byId('img-preview');
+        const imgPreviewInfo = byId('img-preview-info');
+        const imgDownload = byId('img-download');
+        let currentImageDataUrl = '';
+
+        function formatSize(bytes) {
+            if (bytes < 1024) return bytes + ' B';
+            if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+            return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+        }
+
+        function updateImageBase64Output() {
+            imgBase64Out.value = imgRawOnly.checked
+                ? currentImageDataUrl.replace(/^data:[^;]+;base64,/, '')
+                : currentImageDataUrl;
+        }
+
+        function handleImageFile(file) {
+            if (!file) return;
+            if (!file.type || !file.type.startsWith('image/')) {
+                setStatus(imgOutStatus, '请选择图片文件', true);
+                return;
+            }
+            imgFileInfo.textContent = file.name + ' · ' + formatSize(file.size);
+            const reader = new FileReader();
+            reader.onload = () => {
+                currentImageDataUrl = String(reader.result || '');
+                updateImageBase64Output();
+                setStatus(imgOutStatus, '转换完成', false);
+            };
+            reader.onerror = () => {
+                setStatus(imgOutStatus, '图片读取失败，请重试', true);
+            };
+            reader.readAsDataURL(file);
+        }
+
+        imgDropzone.addEventListener('click', (event) => {
+            if (event.target !== imgFile) imgFile.click();
+        });
+        imgDropzone.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                imgFile.click();
+            }
+        });
+        imgFile.addEventListener('change', () => handleImageFile(imgFile.files[0]));
+        imgDropzone.addEventListener('dragover', (event) => {
+            event.preventDefault();
+            imgDropzone.classList.add('dragover');
+        });
+        imgDropzone.addEventListener('dragleave', () => imgDropzone.classList.remove('dragover'));
+        imgDropzone.addEventListener('drop', (event) => {
+            event.preventDefault();
+            imgDropzone.classList.remove('dragover');
+            handleImageFile(event.dataTransfer && event.dataTransfer.files[0]);
+        });
+
+        imgRawOnly.addEventListener('change', updateImageBase64Output);
+
+        byId('img-copy-btn').addEventListener('click', async () => {
+            if (!imgBase64Out.value) {
+                setStatus(imgOutStatus, '暂无可复制的内容', false);
+                return;
+            }
+            try {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    await navigator.clipboard.writeText(imgBase64Out.value);
+                } else {
+                    imgBase64Out.select();
+                    if (!document.execCommand('copy')) throw new Error('copy failed');
+                }
+                setStatus(imgOutStatus, '已复制到剪贴板', false);
+            } catch (error) {
+                setStatus(imgOutStatus, '复制失败，请手动选中复制', true);
+            }
+        });
+
+        byId('img-out-clear-btn').addEventListener('click', () => {
+            currentImageDataUrl = '';
+            imgBase64Out.value = '';
+            imgFile.value = '';
+            imgFileInfo.textContent = '支持 PNG / JPG / GIF / WebP / SVG 等';
+            setStatus(imgOutStatus, '', false);
+        });
+
+        function detectImageType(b64) {
+            if (b64.startsWith('iVBORw0KGgo')) return 'png';
+            if (b64.startsWith('/9j/')) return 'jpeg';
+            if (b64.startsWith('R0lGOD')) return 'gif';
+            if (b64.startsWith('UklGR')) return 'webp';
+            if (b64.startsWith('Qk')) return 'bmp';
+            if (b64.startsWith('PHN2Zy') || b64.startsWith('PD94bWwg')) return 'svg+xml';
+            return 'png';
+        }
+
+        function renderImageFromBase64() {
+            const raw = imgBase64In.value.trim();
+            if (!raw) {
+                setStatus(imgInStatus, '请先粘贴 Base64 内容', false);
+                return;
+            }
+            const cleaned = raw.replace(/\s+/g, '');
+            const dataUrlMatch = cleaned.match(/^data:image\/([^;]+);base64,(.+)$/);
+            let mime = 'png';
+            let base64Part;
+
+            if (dataUrlMatch) {
+                mime = dataUrlMatch[1];
+                base64Part = dataUrlMatch[2];
+            } else if (/^data:/.test(cleaned)) {
+                setStatus(imgInStatus, '仅支持 base64 形式的 data URL', true);
+                return;
+            } else {
+                base64Part = cleaned;
+                mime = detectImageType(base64Part);
+            }
+
+            if (!base64Part || !/^[A-Za-z0-9+/]+={0,2}$/.test(base64Part) || base64Part.length % 4 !== 0) {
+                setStatus(imgInStatus, '解码失败：Base64 格式不正确', true);
+                return;
+            }
+            try {
+                atob(base64Part);
+            } catch (error) {
+                setStatus(imgInStatus, '解码失败：Base64 格式不正确', true);
+                return;
+            }
+
+            const dataUrl = 'data:image/' + mime + ';base64,' + base64Part;
+            imgPreview.onload = () => {
+                const padding = base64Part.endsWith('==') ? 2 : base64Part.endsWith('=') ? 1 : 0;
+                const size = Math.max(0, Math.floor(base64Part.length * 3 / 4) - padding);
+                const ext = mime === 'jpeg' ? 'jpg' : mime === 'svg+xml' ? 'svg' : mime;
+                imgPreviewBox.hidden = false;
+                imgPreviewInfo.textContent = '类型：image/' + mime + ' · 约 ' + formatSize(size);
+                imgDownload.href = dataUrl;
+                imgDownload.download = 'image.' + ext;
+                setStatus(imgInStatus, '', false);
+            };
+            imgPreview.onerror = () => {
+                imgPreviewBox.hidden = true;
+                setStatus(imgInStatus, '解码失败：内容不是有效的图片数据', true);
+            };
+            imgPreview.src = dataUrl;
+        }
+
+        byId('img-render-btn').addEventListener('click', renderImageFromBase64);
+        imgBase64In.addEventListener('paste', () => setTimeout(renderImageFromBase64, 1));
+        byId('img-in-clear-btn').addEventListener('click', () => {
+            imgBase64In.value = '';
+            imgPreviewBox.hidden = true;
+            imgPreview.removeAttribute('src');
+            setStatus(imgInStatus, '', false);
+        });
+    })();
+</script>
+</body>
+</html>
