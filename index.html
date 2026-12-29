@@ -207,6 +207,18 @@
             filter: brightness(1.05);
         }
 
+        .poem {
+            margin: 0;
+            padding: 16px 18px;
+            border-radius: 12px;
+            background: var(--chip);
+            color: var(--ink);
+            font-family: inherit;
+            font-size: 15px;
+            line-height: 2;
+            white-space: pre-wrap;
+        }
+
         @media (max-width: 640px) {
             .page {
                 width: min(100%, calc(100% - 20px));
@@ -239,7 +251,7 @@
             <div class="logo">徐</div>
             <div>
                 <h1>工具导航</h1>
-                <p>无为徐生 · 常用入口一览</p>
+                <p><a href="https://github.com/scott180/MyNotes">无为徐生</a> - <a href="https://scott180.github.io/tool/">工具导航</a> - 常用入口一览</p>
             </div>
         </header>
 
@@ -257,19 +269,11 @@
                 <span class="badge">自建工具</span>
             </div>
             <div class="group">
-                <p class="group-title">站点</p>
-                <div class="links">
-                    <a class="chip primary" href="https://github.com/scott180/MyNotes">无为徐生</a>
-                    <a class="chip primary" href="https://scott180.github.io/tool/">在线工具</a>
-                </div>
-            </div>
-            <div class="group">
                 <p class="group-title">合并转换</p>
                 <div class="links">
                     <a class="chip" href="https://scott180.github.io/tool/merge-kv"><b>合并KV工具</b></a>
                     <a class="chip" href="https://scott180.github.io/tool/yaml-parse">yaml解析</a>
                     <a class="chip" href="https://scott180.github.io/tool/sql2javaFiled">sql转驼峰字段</a>
-                    <a class="chip" href="https://scott180.github.io/tool/time-format">时间毫秒值转换</a>
                     <a class="chip" href="https://scott180.github.io/tool/json">Json格式化</a>
                     <a class="chip" href="https://scott180.github.io/tool/Json2Excel">Json转Excel</a>
 					<a class="chip" href="https://scott180.github.io/tool/jsonTOform"><b>Json与Form转换</b></a>
@@ -279,6 +283,7 @@
                 <p class="group-title">编码解码</p>
                 <div class="links">
                     <a class="chip" href="https://scott180.github.io/tool/encode-decode">编码与解码</a>
+                    <a class="chip" href="https://scott180.github.io/tool/time-format">时间毫秒值转换</a>
                     <a class="chip" href="https://scott180.github.io/tool/words-QRcode">文字转二维码</a>
                     <a class="chip" href="https://scott180.github.io/tool/HtmlQRCode">二维码生成与识别</a>
                 </div>
@@ -288,7 +293,7 @@
                 <div class="links">
                     <a class="chip" href="https://scott180.github.io/tool/markdown-editormd">在线编辑 editormd</a>
                     <a class="chip" href="https://scott180.github.io/tool/markdown-markthing">markthin</a>
-                    <a class="chip" href="https://scott180.github.io/tool/markdown-mpeditor">微信公众号编辑器 mpeditor</a>
+                    <a class="chip" href="https://scott180.github.io/tool/markdown-mpeditor">公众号编辑器mpeditor</a>
                     <a class="chip" href="https://scott180.github.io/tool/md2wx/docs">md2wx</a>
                 </div>
             </div>
@@ -323,6 +328,7 @@
                     <a class="chip" href="https://github.com/scott180/MyNotes/blob/master/note.md">日常笔记</a>
                     <a class="chip" href="https://gitea.com/xuyq/document/src/branch/master/article/%E9%9A%8F%E7%AC%94/%E8%AF%97%E6%96%87%E6%B5%85%E4%BD%9C.md">诗文浅作</a>
                     <a class="chip" href="https://bitbucket.org/xu12345/document/src/main/article/%E9%9A%8F%E7%AC%94/%E5%81%A5%E8%BA%AB%E4%B8%8E%E5%AD%A6%E4%B9%A0.md">健身与学习</a>
+                    <a class="chip" href="https://scott180.github.io/reco-blog/docs/sheng-huo/wen-dang/gu-wen-shi-ci.html#%E4%B8%80%E3%80%81%E5%8F%A4%E6%96%87">古文诗词</a>
                 </div>
             </div>
         </section>
@@ -375,6 +381,7 @@
                 <p class="group-title">游戏社区</p>
                 <div class="links">
                     <a class="chip" href="https://bbs.mihoyo.com/ys/"><b>米游社</b></a>
+                    <a class="chip" href="https://xiaoheihe.cn/app/bbs/home">小黑盒</a>
                     <a class="chip" href="https://www.taptap.cn/top/download">taptap</a>
                     <a class="chip" href="https://tieba.baidu.com/f?kw=%E5%8E%9F%E7%A5%9E">原神贴吧</a>
                     <a class="chip" href="https://nga.178.com/thread.php?fid=650">nga论坛</a>
@@ -441,6 +448,12 @@
                     <a class="chip" href="https://www.typora.io">typora</a>
                 </div>
             </div>
+        </section>
+
+        <section class="card" aria-label="有感">
+            <pre class="poem">有感 - 无为徐生
+世界大势乱如麻，媒体信息像喇叭。
+如何辩真做归纳，史海能钓未来虾。</pre>
         </section>
     </div>
 </body>

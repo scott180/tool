@@ -1,12 +1,16 @@
 # 工具导航
 
+[无为徐生]( https://github.com/scott180/MyNotes ) - [工具导航]( https://scott180.github.io/tool/ ) - 常用入口一览
+
+---
+
 **在线工具**
 
-| [无为徐生]( https://github.com/scott180/MyNotes )     | [在线工具]( https://scott180.github.io/tool/ )    |
-| --------     | ----------- |
-| 合并转换     | [**合并KV工具**]( https://scott180.github.io/tool/merge-kv ) &ensp; [yaml解析]( https://scott180.github.io/tool/yaml-parse ) &ensp; [sql转驼峰字段]( https://scott180.github.io/tool/sql2javaFiled ) `|` [Json格式化]( https://scott180.github.io/tool/json ) &ensp; [Json转Excel]( https://scott180.github.io/tool/Json2Excel ) &ensp; [**Json与Form转换**]( https://scott180.github.io/tool/jsonTOform )      |
-| 编码解码 | [编码与解码]( https://scott180.github.io/tool/encode-decode ) &ensp; [时间毫秒值转换]( https://scott180.github.io/tool/time-format )  `|` [文字转二维码]( https://scott180.github.io/tool/words-QRcode ) &ensp; [二维码生成与识别]( https://scott180.github.io/tool/HtmlQRCode )   |
-| Markdown | [在线编辑editormd]( https://scott180.github.io/tool/markdown-editormd ) &ensp; [markthin]( https://scott180.github.io/tool/markdown-markthing ) `|` [微信公众号的编辑器mpeditor]( https://scott180.github.io/tool/markdown-mpeditor ) &ensp; [md2wx]( https://scott180.github.io/tool/md2wx/docs )  |
+合并转换： [**合并KV工具**]( https://scott180.github.io/tool/merge-kv ) &ensp; [yaml解析]( https://scott180.github.io/tool/yaml-parse ) &ensp; [sql转驼峰字段]( https://scott180.github.io/tool/sql2javaFiled ) `|` [Json格式化]( https://scott180.github.io/tool/json ) &ensp; [Json转Excel]( https://scott180.github.io/tool/Json2Excel ) &ensp; [**Json与Form转换**]( https://scott180.github.io/tool/jsonTOform ) 
+
+编码解码： [编码与解码]( https://scott180.github.io/tool/encode-decode ) &ensp; [时间毫秒值转换]( https://scott180.github.io/tool/time-format )  `|` [文字转二维码]( https://scott180.github.io/tool/words-QRcode ) &ensp; [二维码生成与识别]( https://scott180.github.io/tool/HtmlQRCode ) 
+
+Markdown： [在线编辑editormd]( https://scott180.github.io/tool/markdown-editormd ) &ensp; [markthin]( https://scott180.github.io/tool/markdown-markthing ) `|` [公众号编辑器mpeditor]( https://scott180.github.io/tool/markdown-mpeditor ) &ensp; [md2wx]( https://scott180.github.io/tool/md2wx/docs )
 
 ---
 
@@ -16,7 +20,7 @@ git仓库： [github]( https://github.com/scott180/MyNotes ) &ensp; [gitea]( htt
 
 博客网站：[reco-blog]( https://scott180.github.io/reco-blog ) &ensp; [vuepress-blog]( https://scott180.github.io/vuepress-blog )  &ensp; [mkdocs-blog]( https://xuyq123.gitlab.io/mkdocs-blog )
 
-文档地址：[日常笔记]( https://github.com/scott180/MyNotes/blob/master/note.md ) &ensp; [诗文浅作]( https://gitea.com/xuyq/document/src/branch/master/article/%E9%9A%8F%E7%AC%94/%E8%AF%97%E6%96%87%E6%B5%85%E4%BD%9C.md ) &ensp; [健身与学习]( https://bitbucket.org/xu12345/document/src/main/article/%E9%9A%8F%E7%AC%94/%E5%81%A5%E8%BA%AB%E4%B8%8E%E5%AD%A6%E4%B9%A0.md )
+文档地址：[日常笔记]( https://github.com/scott180/MyNotes/blob/master/note.md ) &ensp; [诗文浅作]( https://gitea.com/xuyq/document/src/branch/master/article/%E9%9A%8F%E7%AC%94/%E8%AF%97%E6%96%87%E6%B5%85%E4%BD%9C.md ) &ensp; [健身与学习]( https://bitbucket.org/xu12345/document/src/main/article/%E9%9A%8F%E7%AC%94/%E5%81%A5%E8%BA%AB%E4%B8%8E%E5%AD%A6%E4%B9%A0.md ) &ensp; [古文诗词]( https://scott180.github.io/reco-blog/docs/sheng-huo/wen-dang/gu-wen-shi-ci.html#%E4%B8%80%E3%80%81%E5%8F%A4%E6%96%87 )
 
 ---
 
@@ -49,4 +53,13 @@ AI助手： [千问]( https://www.qianwen.com ) &ensp; [豆包]( https://www.dou
 Markdown：[作业部落]( https://www.zybuluo.com/mdeditor ) &ensp; [马克飞象]( https://marxi.co )&ensp; [dillinger]( https://dillinger.io ) &ensp; [typora]( https://www.typora.io )
 
 ---
+
+```
+有感 - 无为徐生
+世界大势乱如麻，媒体信息像喇叭。
+如何辩真做归纳，史海能钓未来虾。
+```
+
+---
+
 
