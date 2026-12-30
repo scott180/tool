@@ -6,9 +6,9 @@
 
 **在线工具**
 
-合并转换： [**合并KV工具**]( https://scott180.github.io/tool/merge-kv ) &ensp; [yaml解析]( https://scott180.github.io/tool/yaml-parse ) &ensp; [sql转驼峰字段]( https://scott180.github.io/tool/sql2javaFiled ) `|` [Json格式化]( https://scott180.github.io/tool/json ) &ensp; [Json转Excel]( https://scott180.github.io/tool/Json2Excel ) &ensp; [**Json与Form转换**]( https://scott180.github.io/tool/jsonTOform ) 
+格式转换： [**合并KV工具**]( https://scott180.github.io/tool/merge-kv ) &ensp; [yaml解析]( https://scott180.github.io/tool/yaml-parse ) `|` [Json格式化]( https://scott180.github.io/tool/json ) &ensp; [Json转Excel]( https://scott180.github.io/tool/Json2Excel ) &ensp; [**Json与Form转换**]( https://scott180.github.io/tool/jsonTOform )
 
-编码解码： [编码与解码]( https://scott180.github.io/tool/encode-decode ) &ensp; [时间毫秒值转换]( https://scott180.github.io/tool/time-format )  `|` [文字转二维码]( https://scott180.github.io/tool/words-QRcode ) &ensp; [二维码生成与识别]( https://scott180.github.io/tool/HtmlQRCode ) 
+文本工具： [编码与解码]( https://scott180.github.io/tool/encode-decode ) &ensp; [**文本比对**]( https://scott180.github.io/tool/text-compare ) `|` [时间毫秒值转换]( https://scott180.github.io/tool/time-format ) &ensp; [sql转驼峰字段]( https://scott180.github.io/tool/sql2javaFiled ) `|` [文字转二维码]( https://scott180.github.io/tool/words-QRcode ) &ensp; [二维码生成与识别]( https://scott180.github.io/tool/HtmlQRCode )
 
 Markdown： [在线编辑editormd]( https://scott180.github.io/tool/markdown-editormd ) &ensp; [markthin]( https://scott180.github.io/tool/markdown-markthing ) `|` [公众号编辑器mpeditor]( https://scott180.github.io/tool/markdown-mpeditor ) &ensp; [md2wx]( https://scott180.github.io/tool/md2wx/docs )
 
@@ -24,6 +24,16 @@ git仓库： [github]( https://github.com/scott180/MyNotes ) &ensp; [gitea]( htt
 
 ---
 
+**社区论坛**
+
+游戏社区：[**米游社**]( https://bbs.mihoyo.com/ys/ ) &ensp; [小黑盒]( https://xiaoheihe.cn/app/bbs/home ) &ensp; [taptap]( https://www.taptap.cn/top/download ) &ensp; [原神贴吧]( https://tieba.baidu.com/f?kw=%E5%8E%9F%E7%A5%9E ) &ensp; [nga论坛]( https://nga.178.com/thread.php?fid=650 ) &ensp; [椰羊cocogoat]( https://cocogoat.work/achievement )
+
+内容平台：[**知乎**]( https://www.zhihu.com/people/xu-xian-sheng-72-29 ) &ensp; [今日热榜]( https://tophub.today/c/news ) &ensp; [豆瓣电影]( https://movie.douban.com/ ) &ensp; [虎扑社区]( https://bbs.hupu.com/topic-daily ) &ensp; [虎嗅网]( https://www.huxiu.com/ ) &ensp; [小红书]( https://www.xiaohongshu.com/explore )
+
+相关地址：[ventusky]( https://www.ventusky.com/?p=31.8;116.3;5&l=temperature-2m ) &ensp; [CoinGlass]( https://www.coinglass.com/zh/currencies/%E5%B8%81%E5%AE%89%E4%BA%BA%E7%94%9F ) &ensp; [yandex]( https://yandex.com/ ) &ensp; [bing]( https://cn.bing.com/ )
+
+---
+
 **黄金交易**
 
 k线图：[黄金TD]( https://quote.cngold.org/gjs/jjs_hjtd.html ) &ensp; [伦敦金]( https://finance.sina.com.cn/futures/quotes/XAU.shtml ) &ensp; [国际暗金]( https://m.cngold.org/quote/gjs/gjhj_gjaj.html ) &ensp; [美元指数]( https://cn.investing.com/indices/usdollar ) &ensp; [黄金ETF资金流向]( https://data.eastmoney.com/stockdata/518880.html ) &ensp; [汇率表]( https://www.huilvbiao.com/gold )
@@ -32,15 +42,6 @@ k线图：[黄金TD]( https://quote.cngold.org/gjs/jjs_hjtd.html ) &ensp; [伦�
 
 交易笔记： [黄金交易笔记]( https://github.com/scott180/MyNotes/blob/master/%E9%87%91%E8%9E%8D/%E9%BB%84%E9%87%91%E4%BA%A4%E6%98%93%E7%AC%94%E8%AE%B0.md ) &ensp; [股市技术指标]( https://gitea.com/xuyq/MyNotes/src/branch/master/%E9%87%91%E8%9E%8D/%E8%82%A1%E5%B8%82%E6%8A%80%E6%9C%AF%E6%8C%87%E6%A0%87.md ) &ensp; [黄金TD点位行情AI]( https://bitbucket.org/xu12345/mynotes/src/master/%E9%87%91%E8%9E%8D/%E9%BB%84%E9%87%91TD%E7%82%B9%E4%BD%8D%E8%A1%8C%E6%83%85AI.md ) &ensp; [一周积存金交易分析]( https://sourceforge.net/p/mynotes/code/ci/master/tree/%E9%87%91%E8%9E%8D/%E4%B8%80%E5%91%A8%E7%A7%AF%E5%AD%98%E9%87%91%E4%BA%A4%E6%98%93%E5%88%86%E6%9E%90-20260312.md )
 
----
-
-**社区论坛**
-
-游戏社区：[**米游社**]( https://bbs.mihoyo.com/ys/ ) &ensp; [小黑盒]( https://xiaoheihe.cn/app/bbs/home ) &ensp; [taptap]( https://www.taptap.cn/top/download ) &ensp; [原神贴吧]( https://tieba.baidu.com/f?kw=%E5%8E%9F%E7%A5%9E ) &ensp; [nga论坛]( https://nga.178.com/thread.php?fid=650 ) &ensp; [椰羊cocogoat]( https://cocogoat.work/achievement )
-
-内容平台：[**知乎**]( https://www.zhihu.com/people/xu-xian-sheng-72-29 ) &ensp; [今日热榜]( https://tophub.today/c/news ) &ensp; [豆瓣电影]( https://movie.douban.com/ ) &ensp; [虎扑社区]( https://bbs.hupu.com/topic-daily ) &ensp; [虎嗅网]( https://www.huxiu.com/ ) &ensp; [小红书]( https://www.xiaohongshu.com/explore )
-
-相关地址：[ventusky]( https://www.ventusky.com/?p=31.8;116.3;5&l=temperature-2m ) &ensp; [CoinGlass]( https://www.coinglass.com/zh/currencies/%E5%B8%81%E5%AE%89%E4%BA%BA%E7%94%9F ) &ensp; [yandex]( https://yandex.com/ ) &ensp; [bing]( https://cn.bing.com/ )
 
 ---
 
