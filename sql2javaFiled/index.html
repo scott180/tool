@@ -1,146 +1,481 @@
 <!DOCTYPE html>
-<html lang="zh">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SQL字段转驼峰（保留原字段）</title>
+  <link rel="shortcut icon" href="../index/favicon.ico">
   <style>
+    :root {
+      --ink: #1b2430;
+      --muted: #6b7788;
+      --line: #e4eaf1;
+      --paper: #eef3f8;
+      --card: #ffffff;
+      --accent: #1c7ed6;
+      --accent-deep: #1864ab;
+      --accent-soft: rgba(28, 126, 214, 0.12);
+      --success: #2f9e44;
+      --shadow: 0 18px 50px rgba(28, 48, 74, 0.1);
+      --radius: 14px;
+      --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
     body {
-      font-family: "Microsoft YaHei", sans-serif;
-      background-color: #f5f7fa;
-      padding: 20px;
-      color: #333;
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background:
+        radial-gradient(820px 380px at 8% -8%, rgba(28, 126, 214, 0.16), transparent 62%),
+        radial-gradient(680px 320px at 100% 0%, rgba(12, 184, 134, 0.10), transparent 58%),
+        linear-gradient(180deg, #f7faff 0%, var(--paper) 100%);
     }
-    .container {
-      max-width: 900px;
+
+    .page {
+      width: min(860px, calc(100% - 32px));
       margin: 0 auto;
-      background: white;
-      padding: 30px;
-      border-radius: 10px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      padding: 40px 0 64px;
     }
-    h1 {
-      text-align: center;
-      color: #1890ff;
+
+    .page-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 18px;
+      font-size: 26px;
+      font-weight: 650;
+      line-height: 1.25;
+      letter-spacing: 0.3px;
     }
+
+    .page-title::before {
+      content: "";
+      width: 5px;
+      height: 26px;
+      flex: none;
+      border-radius: 4px;
+      background: linear-gradient(160deg, #4dabf7, var(--accent-deep));
+    }
+
+    .header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .logo {
+      width: 48px;
+      height: 48px;
+      flex: none;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      background: linear-gradient(160deg, #4dabf7, var(--accent-deep));
+      box-shadow: 0 10px 20px rgba(28, 126, 214, 0.28);
+    }
+
+    .brand h2 {
+      margin: 0 0 4px;
+      font-size: 19px;
+      font-weight: 650;
+      line-height: 1.3;
+    }
+
+    .brand p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .links-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .links-top a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--line);
+      transition: color 0.15s, border-color 0.15s, background 0.15s;
+    }
+
+    .links-top a:hover {
+      color: var(--accent-deep);
+      border-color: #a5d8ff;
+      background: #fff;
+    }
+
+    .main {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(228, 234, 241, 0.9);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+      --accent: #1c7ed6;
+      --accent-deep: #1864ab;
+      --accent-soft: rgba(28, 126, 214, 0.12);
+      --focus-border: #a5d8ff;
+      --note-bg: #f8fbff;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .field-label {
+      font-size: 14px;
+      font-weight: 650;
+      color: var(--ink);
+    }
+
+    .counter {
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--accent-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
     textarea {
+      display: block;
       width: 100%;
-      height: 150px;
-      padding: 12px;
-      border: 1px solid #ddd;
-      border-radius: 6px;
+      min-height: 132px;
+      padding: 13px 14px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--note-bg);
+      color: var(--ink);
+      font-family: var(--mono);
       font-size: 14px;
+      line-height: 1.7;
       resize: vertical;
-      margin-bottom: 15px;
-      font-family: Consolas, monospace;
+      transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
     }
+
+    textarea::placeholder { color: #9aa7b8; }
+
+    textarea:focus {
+      outline: none;
+      border-color: var(--focus-border);
+      background: #fff;
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
     .btn {
-      background-color: #1890ff;
-      color: white;
-      border: none;
-      padding: 10px 20px;
-      font-size: 16px;
-      border-radius: 6px;
-      cursor: pointer;
-      margin-right: 10px;
-    }
-    .btn:hover {
-      background-color: #40a9ff;
-    }
-    .btn-copy {
-      background-color: #52c41a;
-    }
-    .btn-copy:hover {
-      background-color: #73d13d;
-    }
-    .result {
-      margin-top: 20px;
-      border: 1px solid #e8e8e8;
-      padding: 15px;
-      border-radius: 6px;
-      background-color: #fafafa;
-      min-height: 60px;
-      font-family: Consolas, monospace;
-      white-space: pre-wrap;
-      word-break: break-all;
-    }
-    .tips {
-      margin-top: 20px;
+      appearance: none;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      padding: 9px 16px;
       font-size: 14px;
-      color: #666;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform 0.12s, background 0.15s, border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .btn:active { transform: translateY(1px); }
+
+    .btn:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .btn.primary {
+      color: #fff;
+      background: linear-gradient(160deg, #4dabf7, var(--accent-deep));
+      box-shadow: 0 6px 16px rgba(28, 126, 214, 0.24);
+    }
+
+    .btn.primary:hover {
+      background: linear-gradient(160deg, #3b9ee8, #155c96);
+    }
+
+    .btn.copy {
+      color: #fff;
+      background: linear-gradient(160deg, #40c057, var(--success));
+      box-shadow: 0 6px 16px rgba(47, 158, 68, 0.20);
+    }
+
+    .btn.copy:hover {
+      background: linear-gradient(160deg, #37b24d, #2b8a3e);
+    }
+
+    .btn.ghost {
+      color: var(--muted);
+      background: #fff;
+      border-color: var(--line);
+    }
+
+    .btn.ghost:hover {
+      color: var(--accent-deep);
+      border-color: var(--focus-border);
+    }
+
+    .status {
+      font-size: 13px;
+      color: var(--success);
+      animation: fade-in 0.2s ease;
+    }
+
+    .status.error { color: #e03131; }
+
+    @keyframes fade-in {
+      from { opacity: 0; transform: translateY(2px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hint {
+      margin: 12px 0 0;
+      font-size: 13px;
+      color: var(--muted);
       line-height: 1.6;
+    }
+
+    .result {
+      min-height: 76px;
+      padding: 13px 14px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--note-bg);
+      font-family: var(--mono);
+      font-size: 14px;
+      line-height: 1.75;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .result:empty::before {
+      content: "转换结果将显示在这里";
+      color: #9aa7b8;
+    }
+
+    .note {
+      padding: 18px 24px 20px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.72);
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .note h3 {
+      margin: 0 0 8px;
+      font-size: 14px;
+      font-weight: 650;
+      color: var(--ink);
+    }
+
+    .note p { margin: 6px 0; }
+    .note ul { margin: 6px 0 0; padding-left: 20px; }
+    .note li { margin: 3px 0; }
+
+    .note code {
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: rgba(28, 126, 214, 0.08);
+      color: var(--accent-deep);
+      font-family: var(--mono);
+      font-size: 12.5px;
+    }
+
+    @media (max-width: 720px) {
+      .page { padding: 28px 0 44px; }
+      .page-title { font-size: 22px; }
+      .card, .note { padding: 18px; }
+      .actions .btn { flex: 1 1 auto; }
     }
   </style>
 </head>
 <body>
+  <div class="page">
+    <h1 class="page-title">SQL字段转驼峰（保留原字段）</h1>
+    <header class="header">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">SQL</div>
+        <div>
+          <h2>原字段 + 驼峰命名</h2>
+          <p>批量将下划线 SQL 字段转换为 camelCase，并保留原字段名</p>
+        </div>
+      </div>
+      <div class="links-top">
+        <a href="../index.html">返回导航</a>
+        <a href="https://scott180.github.io/tool/" target="_blank" rel="noopener">工具网站</a>
+      </div>
+    </header>
 
-<div class="container">
-  <h1>SQL字段 → 原字段 + 驼峰命名</h1>
-  <p>请输入 SQL 字段名（每行一个，支持下划线格式）：</p>
-  <textarea id="inputField" placeholder="例如：create_time,order_no,num "></textarea>
+    <main class="main">
+      <section class="card">
+        <div class="card-head">
+          <label class="field-label" for="inputField">SQL 字段名</label>
+          <span class="counter" id="input-count">0 个字段</span>
+        </div>
+        <textarea id="inputField" spellcheck="false" placeholder="例如：create_time,order_no,num">create_time,order_no,num</textarea>
+        <div class="actions">
+          <button class="btn primary" type="button" onclick="convertToCamelCase()">转换为：原字段 驼峰字段</button>
+          <button class="btn copy" type="button" onclick="copyResult()">复制结果</button>
+          <button class="btn ghost" type="button" onclick="clearAll()">清空</button>
+          <span class="status" id="status" role="status" aria-live="polite" hidden></span>
+        </div>
+        <p class="hint">支持逗号、换行、空格或分号分隔；输入时自动转换，也可按 Ctrl / ⌘ + Enter 触发。</p>
+      </section>
 
-  <button class="btn" onclick="convertToCamelCase()">转换为：原字段 驼峰字段</button>
-  <button class="btn btn-copy" onclick="copyResult()">复制结果</button>
+      <section class="card">
+        <div class="card-head">
+          <span class="field-label">转换结果</span>
+          <span class="counter" id="result-count">0 个字段</span>
+        </div>
+        <div class="result" id="result" aria-live="polite"></div>
+      </section>
 
-  <h3>转换结果：</h3>
-  <div class="result" id="result"></div>
-
-  <div class="tips">
-    <p><strong>说明：</strong></p>
-    <p>• 输入格式：每行一个字段，如 <code>user_name</code> → <code>user_name userName</code></p>
-    <p>• 转换规则：下划线后字母大写并去掉下划线，首单词小写（camelCase）</p>
-    <p>• 转换示例：</p>
-    <ul>
-      <li><code>create_time,order_no,num</code> → <code>create_time createTime,order_no orderNo,num num</code></li>
-      <li><code>unit</code> → <code>unit unit</code>（单个词不变）</li>
-    </ul>
-	<p>• 适用场景：</p>
-    <ul>
-      <li>Java MyBatis 字段映射</li>
-      <li>导出文档或提供给前端参考</li>
-    </ul>
+      <aside class="note">
+        <h3>说明</h3>
+        <p>• 输入格式：支持逗号、换行、空格或分号分隔，如 <code>user_name</code> → <code>user_name userName</code></p>
+        <p>• 转换规则：下划线后字母大写并去掉下划线，首单词小写（camelCase），首尾多余下划线自动忽略</p>
+        <p>• 转换示例：</p>
+        <ul>
+          <li><code>create_time,order_no,num</code> → <code>create_time createTime,order_no orderNo,num num</code></li>
+          <li><code>unit</code> → <code>unit unit</code>（单个词不变）</li>
+        </ul>
+        <p>• 适用场景：</p>
+        <ul>
+          <li>Java MyBatis 字段映射</li>
+          <li>导出文档或提供给前端参考</li>
+        </ul>
+      </aside>
+    </main>
   </div>
-</div>
 
-<script>
-  // 转驼峰函数
-  function toCamelCase(str) {
-    return str.trim()
-      .toLowerCase()
-      .replace(/(_\w)/g, match => match[1].toUpperCase());
-  }
+  <script>
+    var statusTimer = null;
 
-  // 执行转换：原字段 + 驼峰
-  function convertToCamelCase() {
-    const input = document.getElementById('inputField').value;
-    const lines = input.split(',');
-    const result = lines
-      .map(line => line.trim())
-      .filter(line => line.length > 0)
-      .map(field => {
-        const camel = toCamelCase(field);
-        return `${field} ${camel}`;
-      })
-      .join(',');
-    document.getElementById('result').textContent = result;
-  }
-
-  // 复制结果到剪贴板
-  function copyResult() {
-    const resultDiv = document.getElementById('result');
-    const range = document.createRange();
-    window.getSelection().removeAllRanges();
-    range.selectNode(resultDiv);
-    window.getSelection().addRange(range);
-    try {
-      document.execCommand('copy');
-      alert('✅ 已复制到剪贴板！');
-    } catch (err) {
-      alert('❌ 复制失败，请手动选择复制。');
+    function showStatus(message, isError) {
+      var el = document.getElementById('status');
+      el.textContent = message;
+      el.classList.toggle('error', Boolean(isError));
+      el.hidden = false;
+      clearTimeout(statusTimer);
+      statusTimer = setTimeout(function () { el.hidden = true; }, 2400);
     }
-    window.getSelection().removeAllRanges();
-  }
-</script>
 
+    // 转驼峰函数
+    function toCamelCase(str) {
+      return str.trim()
+        .toLowerCase()
+        .replace(/^_+|_+$/g, '')
+        .replace(/_+([a-z0-9])/g, function (_, ch) { return ch.toUpperCase(); });
+    }
+
+    function parseFields(input) {
+      return input.split(/[\s,，;；]+/).map(function (s) { return s.trim(); }).filter(Boolean);
+    }
+
+    // 执行转换：原字段 + 驼峰
+    function convertToCamelCase() {
+      var fields = parseFields(document.getElementById('inputField').value);
+      var result = fields.map(function (field) {
+        return field + ' ' + toCamelCase(field);
+      }).join(',');
+      document.getElementById('result').textContent = result;
+      document.getElementById('input-count').textContent = fields.length + ' 个字段';
+      document.getElementById('result-count').textContent = fields.length + ' 个字段';
+      return result;
+    }
+
+    // 清空输入与结果
+    function clearAll() {
+      document.getElementById('inputField').value = '';
+      document.getElementById('result').textContent = '';
+      document.getElementById('input-count').textContent = '0 个字段';
+      document.getElementById('result-count').textContent = '0 个字段';
+      document.getElementById('inputField').focus();
+    }
+
+    // 复制结果到剪贴板
+    function copyResult() {
+      var text = document.getElementById('result').textContent;
+      if (!text) {
+        showStatus('暂无可复制的结果', true);
+        return;
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          showStatus('已复制到剪贴板');
+        }).catch(function () {
+          fallbackCopy(text);
+        });
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      var temp = document.createElement('textarea');
+      temp.value = text;
+      temp.setAttribute('readonly', '');
+      temp.style.position = 'fixed';
+      temp.style.opacity = '0';
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        var ok = document.execCommand('copy');
+        showStatus(ok ? '已复制到剪贴板' : '复制失败，请手动选择复制', !ok);
+      } catch (err) {
+        showStatus('复制失败，请手动选择复制', true);
+      }
+      document.body.removeChild(temp);
+    }
+
+    var inputField = document.getElementById('inputField');
+    inputField.addEventListener('input', convertToCamelCase);
+    inputField.addEventListener('keydown', function (e) {
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+        e.preventDefault();
+        convertToCamelCase();
+      }
+    });
+    convertToCamelCase();
+  </script>
 </body>
 </html>
