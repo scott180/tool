@@ -1,43 +1,73 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>二维码：生成、扫描、识别</title>
+    <link rel="shortcut icon" href="../index/favicon.ico">
     <link rel="stylesheet" href="./css/base.css" />
 	<script src="https://hm.baidu.com/hm.js?29d14c9fb6158fcbec79d1a0d1425404"></script>
 </head>
 
 <body>
-    <menu class="menu" id="menu">
-        <nav class="active">二维码生成</nav> |
-        <nav>二维码识别</nav>
-    </menu>
-    <h4 class="h1">参考项目 <a href="https://github.com/MuGuiLin/QRCode" data-placement="bottom" target="_blank">QRCode</a> </h4>
-    <hr />
-
-    <main class="main">
-        <aside class="create">
-            <input type="text" id="code" value="https://scott180.github.io/vuepress-blog" placeholder="请在这里输入要生成的内容！" />
-            <input type="button" value="生成" onclick="create()" />
-            <div class="qrcode" id="qrcode"></div>
-        </aside>
-        <aside class="reader">
-            <button class="sweep" onclick="sweep()">扫一扫</button>
-            <button class="sweep">
-                <input type="file" id="file" onchange="upload()" />从相册选择
-            </button>
-            <div class="imgurl">
-                <img id="imgurl"
-                    src="https://bitbucket.org/xu12345/document/raw/b1b632c96e55fa91667f4bd04cbd2d0a1d030b42/imgs/other/ren.png"
-                    alt="﻿人心惟危，道心惟微，惟精惟一，允执厥中。" />
+    <div class="page">
+        <h1 class="page-title">二维码：生成、扫描、识别</h1>
+        <header class="header">
+            <div class="brand">
+                <div class="logo" aria-hidden="true">QR</div>
+                <div>
+                    <h2>二维码生成与识别</h2>
+                    <p>输入文本生成二维码，或扫描 / 上传图片识别二维码内容</p>
+                </div>
             </div>
-            <textarea class="result" id="result" cols="32" rows="6" placeholder="﻿人心惟危，道心惟微，惟精惟一，允执厥中。"></textarea>
-            <canvas class="canvas" id="canvas"></canvas>
-        </aside>
-    </main>
+            <div class="links-top">
+                <a href="https://scott180.github.io/tool/" target="_blank" rel="noopener">工具网站</a>
+                <a href="../words-QRcode/">文字转二维码</a>
+            </div>
+        </header>
+
+        <menu class="menu" id="menu">
+            <nav class="active">二维码生成</nav>
+            <nav>二维码识别</nav>
+        </menu>
+
+        <main class="main">
+            <aside class="create">
+                <label class="field">
+                    <span class="field-label">二维码内容</span>
+                    <input type="text" id="code" value="https://scott180.github.io/vuepress-blog" placeholder="请在这里输入要生成的内容！" />
+                </label>
+                <input type="button" value="生成二维码" onclick="create()" />
+                <div class="qrcode-frame">
+                    <div class="qrcode" id="qrcode"></div>
+                </div>
+                <p class="hint">输入网址或任意文本后点击「生成二维码」，也可按回车快速生成。</p>
+            </aside>
+            <aside class="reader">
+                <div class="reader-actions">
+                    <button class="sweep" onclick="sweep()">扫一扫</button>
+                    <button class="sweep">
+                        <input type="file" id="file" onchange="upload()" />从相册选择
+                    </button>
+                </div>
+                <div class="imgurl">
+                    <img id="imgurl"
+                        src="https://bitbucket.org/xu12345/document/raw/b1b632c96e55fa91667f4bd04cbd2d0a1d030b42/imgs/other/ren.png"
+                        alt="﻿人心惟危，道心惟微，惟精惟一，允执厥中。" />
+                </div>
+                <label class="field">
+                    <span class="field-label">识别结果</span>
+                    <textarea class="result" id="result" cols="32" rows="6" placeholder="﻿人心惟危，道心惟微，惟精惟一，允执厥中。"></textarea>
+                </label>
+            </aside>
+        </main>
+
+        <h4 class="h1">参考项目 <a href="https://github.com/MuGuiLin/QRCode" data-placement="bottom" target="_blank">QRCode</a></h4>
+    </div>
+
+    <canvas class="canvas" id="canvas"></canvas>
 
     <!-- 二维码生成 -->
     <script src="./js/qrcode.js"></script>
@@ -57,6 +87,10 @@
             qrcode.clear();
             qrcode.makeCode(text.value);
         };
+
+        text.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter') create();
+        });
     </script>
 
     <!-- 二维码识别 -->
@@ -89,6 +123,18 @@
             result.value = '';
             QrCode.upload();
         };
+
+        // 预览图片加载失败时显示占位提示（兼容离线打开）
+        const preview = document.querySelector('#imgurl');
+        const placeholder = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
+            '<svg xmlns="http://www.w3.org/2000/svg" width="420" height="200" viewBox="0 0 420 200">' +
+            '<rect width="420" height="200" rx="10" fill="#f8fafc"/>' +
+            '<text x="210" y="106" text-anchor="middle" fill="#8a96a8" font-family="sans-serif" font-size="14">' +
+            '扫描或选择图片后，将在此显示预览</text></svg>'
+        );
+        preview.addEventListener('error', () => {
+            if (preview.src !== placeholder) preview.src = placeholder;
+        });
     </script>
 
     <!-- Demo页面交互 -->
