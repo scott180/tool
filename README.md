@@ -26,9 +26,9 @@ git仓库： [github]( https://github.com/scott180/MyNotes ) &ensp; [gitea]( htt
 
 **社区论坛**
 
-游戏社区：[**米游社**]( https://bbs.mihoyo.com/ys/ ) &ensp; [小黑盒]( https://xiaoheihe.cn/app/bbs/home ) &ensp; [taptap]( https://www.taptap.cn/top/download ) &ensp; [原神贴吧]( https://tieba.baidu.com/f?kw=%E5%8E%9F%E7%A5%9E ) &ensp; [nga论坛]( https://nga.178.com/thread.php?fid=650 ) &ensp; [椰羊cocogoat]( https://cocogoat.work/achievement )
+游戏社区：[**小黑盒**]( https://xiaoheihe.cn/app/bbs/home ) &ensp; [taptap]( https://www.taptap.cn/top/download ) &ensp; [米游社]( https://bbs.mihoyo.com/ys/ ) &ensp; [原神贴吧]( https://tieba.baidu.com/f?kw=%E5%8E%9F%E7%A5%9E ) &ensp; [nga论坛]( https://nga.178.com/thread.php?fid=650 )
 
-内容平台：[**知乎**]( https://www.zhihu.com/people/xu-xian-sheng-72-29 ) &ensp; [今日热榜]( https://tophub.today/c/news ) &ensp; [豆瓣电影]( https://movie.douban.com/ ) &ensp; [虎扑社区]( https://bbs.hupu.com/topic-daily ) &ensp; [虎嗅网]( https://www.huxiu.com/ ) &ensp; [小红书]( https://www.xiaohongshu.com/explore )
+内容平台：[**知乎**]( https://www.zhihu.com/people/xu-xian-sheng-72-29 ) &ensp; [今日热榜]( https://tophub.today/c/news ) &ensp; [虎扑社区]( https://bbs.hupu.com/topic-daily ) &ensp; [虎嗅网]( https://www.huxiu.com/ ) &ensp; [小红书]( https://www.xiaohongshu.com/explore ) &ensp; [豆瓣电影]( https://movie.douban.com/ ) 
 
 相关地址：[ventusky]( https://www.ventusky.com/?p=31.8;116.3;5&l=temperature-2m ) &ensp; [CoinGlass]( https://www.coinglass.com/zh/currencies/%E5%B8%81%E5%AE%89%E4%BA%BA%E7%94%9F ) &ensp; [yandex]( https://yandex.com/ ) &ensp; [bing]( https://cn.bing.com/ )
 
